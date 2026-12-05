@@ -1,8 +1,7 @@
 # M.O.Y.A. Academy
 
 Plataforma SaaS de capacitación y desarrollo de empleados de **Moya & Co., LLC**, en
-**moyacompany.com/academy**. Es independiente de DGP Academy (academy.dgpglobalgroup.com),
-que queda como plataforma educativa para personas. Ambas marcas siguen en alianza.
+**moyacompany.com/academy**.
 
 ## Estructura
 
