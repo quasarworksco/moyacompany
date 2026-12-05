@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del proyecto — M.O.Y.A. Academy</title>
+<meta name="description" content="Guía de M.O.Y.A. Academy para Moya & Co.: qué es, enlaces, cómo empezar, portales, planes, seguridad y próximos pasos.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/img/moya-mark-sm.png" type="image/png">
+<link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/moya.css">
+<style>
+  body { background: #fff; }
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .w { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .top .w { display: flex; align-items: center; gap: 14px; min-height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; }
+  .brand img { width: 32px; } .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--text3); }
+  .top nav { margin-left: auto; display: flex; gap: 8px; }
+  .hero { background: radial-gradient(1000px 380px at 85% -10%, #2b57d9 0%, transparent 60%), var(--navy); color: #fff; }
+  .hero .w { padding: 56px 20px 48px; }
+  .kicker { color: var(--sky); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .hero h1 { color: #fff; font-size: clamp(32px, 4.6vw, 50px); margin-top: 10px; max-width: 820px; }
+  .hero p { color: #d7e1ff; font-size: 18.5px; margin-top: 14px; max-width: 740px; }
+  .links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .lk { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 16px; text-decoration: none; color: #fff; display: grid; gap: 4px; }
+  .lk:hover { background: rgba(255,255,255,.13); }
+  .lk b { font-size: 16px; } .lk span { color: #c3d0f7; font-size: 13.5px; } .lk code { color: var(--sky); font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 44px; padding: 36px 20px 80px; }
+  .toc { position: sticky; top: 80px; align-self: start; font-size: 14px; }
+  .toc b { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+  .toc a { display: block; color: var(--text2); text-decoration: none; padding: 5px 10px; border-left: 2px solid var(--border); }
+  .toc a:hover { color: var(--blue-h); border-left-color: var(--blue); background: var(--blue-soft); }
+  section { scroll-margin-top: 80px; padding-bottom: 44px; }
+  section + section { border-top: 1px solid var(--border); padding-top: 36px; }
+  .n { font-family: var(--mono); font-size: 13px; color: var(--blue); font-weight: 700; }
+  h2 { font-size: 28px; margin: 4px 0 12px; }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  p, li { color: var(--text2); font-size: 16.5px; line-height: 1.65; }
+  ol, ul { padding-left: 22px; } li { margin: 5px 0; } li b, p b { color: var(--navy); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .card { border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; } .card p, .card li { font-size: 15px; }
+  .card ul { margin: 6px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); }
+  td.num { font-family: var(--mono); }
+  .tw { overflow-x: auto; }
+  .callout { border-radius: 14px; padding: 14px 16px; margin: 14px 0; font-size: 15.5px; }
+  .callout.info { background: var(--blue-soft); color: var(--navy-2); }
+  .callout.warn { background: var(--amber-bg); color: var(--amber); }
+  .callout.ok { background: var(--green-bg); color: var(--green); }
+  .msg { border: 1px solid var(--border2); border-radius: 16px; background: var(--bg2); padding: 18px; white-space: pre-wrap; font-size: 15.5px; line-height: 1.6; color: var(--text); }
+  .copy { margin-top: 10px; }
+  .status td:first-child { font-weight: 600; color: var(--navy); }
+  .pill { display: inline-block; border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 700; }
+  .pill.g { background: var(--green-bg); color: var(--green); } .pill.a { background: var(--amber-bg); color: var(--amber); }
+  footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--text3); font-size: 14px; }
+  @media (max-width: 960px) {
+    .links { grid-template-columns: 1fr 1fr; } .layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; }
+    .cards { grid-template-columns: minmax(0, 1fr); } .top nav .btn-ghost { display: none; }
+  }
+  @media (max-width: 520px) { .links { grid-template-columns: minmax(0, 1fr); } }
+  @media print { .top, .toc, .copy { display: none !important; } .layout { display: block; } .hero { background: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="../"><img src="../assets/img/moya-mark-sm.png" alt=""><span>M.O.Y.A. Academy<small>Guía del proyecto</small></span></a>
+  <nav><a class="btn btn-ghost btn-sm" href="../">Página del producto</a><a class="btn btn-primary btn-sm" href="../app/#/login">Entrar a la plataforma</a></nav>
+</div></header>
+
+<div class="hero"><div class="w">
+  <div class="kicker">Moya &amp; Co., LLC · Entrega del proyecto</div>
+  <h1>M.O.Y.A. Academy: guía del proyecto</h1>
+  <p>Plataforma de capacitación para empresas, ya en funcionamiento en moyacompany.com/academy. Cada empresa tiene su propia academia: cursos, evaluaciones, certificados y rutas de carrera para sus empleados. Aquí están los enlaces, cómo empezar y qué falta.</p>
+  <div class="links">
+    <a class="lk" href="../"><b>Página del producto</b><span>Para presentar a clientes</span><code>moyacompany.com/academy</code></a>
+    <a class="lk" href="../app/#/signup"><b>Crear una academia</b><span>Registro de empresa, 14 días gratis</span><code>…/academy/app/#/signup</code></a>
+    <a class="lk" href="../app/#/login"><b>Iniciar sesión</b><span>Empresas, empleados y Super Admin</span><code>…/academy/app/#/login</code></a>
+    <a class="lk" href="../app/#/verify"><b>Verificar certificado</b><span>Público, sin cuenta</span><code>…/academy/app/#/verify</code></a>
+  </div>
+</div></div>
+
+<div class="w layout">
+<nav class="toc" aria-label="Contenido"><b>Contenido</b>
+  <a href="#que-es">1. Qué es</a><a href="#estado">2. Estado</a><a href="#empezar">3. Cómo empezar</a><a href="#portales">4. Los tres portales</a>
+  <a href="#cursos">5. Cursos y evaluaciones</a><a href="#carrera">6. Career Blueprint</a><a href="#planes">7. Planes y cobro</a>
+  <a href="#seguridad">8. Datos y seguridad</a><a href="#pendiente">9. Pendientes</a><a href="#mensaje">10. Mensaje para clientes</a><a href="#preguntas">11. Preguntas frecuentes</a>
+</nav>
+
+<main>
+<section id="que-es"><div class="n">01</div><h2>Qué es M.O.Y.A. Academy</h2>
+  <p>Es un software por suscripción (SaaS) de <b>Moya &amp; Co., LLC</b> para que cualquier empresa entrene a su gente, mida lo que aprende y la haga crecer. Funciona en alianza con DGP Global Group, separado por tipo de negocio:</p>
+  <div class="cards">
+    <div class="card"><h3>M.O.Y.A. Academy</h3><p>Para <b>empresas</b>: control de procesos, capacitación del personal, departamentos y puestos, certificaciones y Career Blueprint.</p><p><code>moyacompany.com/academy</code></p></div>
+    <div class="card"><h3>DGP Academy</h3><p>Para <b>personas</b>: plataforma educativa con cursos, libros y certificados de estudiante.</p><p><code>academy.dgpglobalgroup.com</code></p></div>
+    <div class="card"><h3>Alianza</h3><p>Cada marca tiene su propia plataforma, sus propios clientes y sus propios datos, y ambas se recomiendan mutuamente.</p></div>
+  </div>
+</section>
+
+<section id="estado"><div class="n">02</div><h2>Estado actual</h2>
+  <div class="callout ok"><b>En producción.</b> La plataforma está activa y conectada a una base de datos real. No tiene datos de demostración: está vacía y lista para la primera empresa.</div>
+  <div class="tw"><table class="status"><thead><tr><th>Parte</th><th>Estado</th><th>Detalle</th></tr></thead><tbody>
+    <tr><td>Registro de empresas</td><td><span class="pill g">Listo</span></td><td>Cada empresa abre su academia sola, con 14 días de prueba en el plan Starter.</td></tr>
+    <tr><td>Empleados e invitaciones</td><td><span class="pill g">Listo</span></td><td>Enlace personal por empleado, válido 14 días y de un solo uso.</td></tr>
+    <tr><td>Constructor de cursos</td><td><span class="pill g">Listo</span></td><td>Módulos y lecciones de video, texto, documento y evaluación.</td></tr>
+    <tr><td>Asignaciones y recordatorios</td><td><span class="pill g">Listo</span></td><td>Recordatorios automáticos cada hora dentro de la plataforma.</td></tr>
+    <tr><td>Certificados</td><td><span class="pill g">Listo</span></td><td>Emisión automática, vencimiento, revocación, impresión en PDF y verificación pública.</td></tr>
+    <tr><td>Career Blueprint</td><td><span class="pill g">Listo</span></td><td>Rutas, niveles, requisitos y avance por empleado.</td></tr>
+    <tr><td>Reportes y exportación</td><td><span class="pill g">Listo</span></td><td>CSV de avance, evaluaciones, empleados y certificados; exportación completa en JSON.</td></tr>
+    <tr><td>Super Admin de Moya</td><td><span class="pill g">Listo</span></td><td>Empresas, suscripciones, ingreso mensual y planes editables sin código.</td></tr>
+    <tr><td>Inglés y español, celular</td><td><span class="pill g">Listo</span></td><td>Botón EN/ES en todas las pantallas.</td></tr>
+    <tr><td>Correo automático de invitaciones</td><td><span class="pill a">Pendiente</span></td><td>Hoy se envía el enlace copiado, por correo o WhatsApp, desde el teléfono o la computadora.</td></tr>
+    <tr><td>Cobro con tarjeta (Stripe)</td><td><span class="pill a">Pendiente</span></td><td>Hoy Moya activa el plan a mano desde el Super Admin cuando la empresa paga.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="empezar"><div class="n">03</div><h2>Cómo empezar</h2>
+  <h3>Moya &amp; Co. (Super Admin)</h3>
+  <ol>
+    <li>Entra en <a href="../app/#/login">la plataforma</a> con la <b>cuenta principal de Moya</b>, la misma del panel de administración del sitio.</li>
+    <li>En el menú, <b>M.O.Y.A. Platform → Companies</b> muestra todas las empresas registradas.</li>
+    <li>En <b>Plans &amp; pricing</b> puedes cambiar precios, límites de empleados, departamentos y días de prueba.</li>
+  </ol>
+  <h3>Una empresa cliente (propietario)</h3>
+  <ol>
+    <li>Entra en <a href="../app/#/signup">Crear una academia</a>: nombre de la empresa, industria, nombre, correo y contraseña. Queda dentro al instante.</li>
+    <li><b>Departments &amp; positions</b>: crea departamentos (Cocina, Ventas…) y puestos (Cocinero de línea, Vendedor…).</li>
+    <li><b>Course Builder</b>: crea un curso, agrega lecciones (video de YouTube o archivo, PDF, texto) y una evaluación final. Luego pulsa <b>Publish</b>.</li>
+    <li><b>Employees → Invite employee</b>: escribe nombre y correo, elige departamento, puesto y rol, y envía el enlace por correo o WhatsApp.</li>
+    <li><b>Training assignments → Assign course</b>: elige personas, departamento, puesto o todos, con fecha límite.</li>
+    <li>Sigue el avance en <b>Dashboard</b> y <b>Reports</b>.</li>
+  </ol>
+  <h3>Un empleado</h3>
+  <ol>
+    <li>Abre el enlace de invitación, confirma su nombre y crea su contraseña.</li>
+    <li>Ve sus cursos asignados con fecha límite, avanza lección por lección y presenta la evaluación.</li>
+    <li>Al cumplir todo, recibe su certificado y puede imprimirlo o guardarlo en PDF.</li>
+    <li>En <b>My career path</b> ve qué le falta para el siguiente nivel.</li>
+  </ol>
+  <div class="callout info">Para entrar después, todos usan <b>moyacompany.com/academy/app</b> con su correo y contraseña. Si alguien olvida la contraseña, puede recuperarla desde la misma pantalla.</div>
+</section>
+
+<section id="portales"><div class="n">04</div><h2>Los tres portales</h2>
+  <div class="cards">
+    <div class="card"><h3>Super Admin (Moya)</h3><ul><li>Lista de empresas, empleados, cursos y almacenamiento</li><li>Ingreso mensual recurrente</li><li>Plan, estado, cupos extra y fin del período de cada empresa</li><li>Planes y precios editables</li><li>Exportación CSV</li></ul></div>
+    <div class="card"><h3>Empresa</h3><ul><li>Panel con indicadores y alertas</li><li>Empleados, roles e historial de puestos</li><li>Departamentos, puestos y programas</li><li>Cursos, asignaciones, certificaciones</li><li>Career Blueprint y reportes</li><li>Ajustes, recordatorios y exportación</li></ul></div>
+    <div class="card"><h3>Empleado</h3><ul><li>Mis cursos y catálogo opcional</li><li>Reproductor de lecciones</li><li>Evaluaciones con intentos</li><li>Mis certificados</li><li>Mi ruta de carrera</li><li>Notificaciones</li></ul></div>
+  </div>
+  <h3>Roles dentro de una empresa</h3>
+  <div class="tw"><table><thead><tr><th>Rol</th><th>Puede</th></tr></thead><tbody>
+    <tr><td><b>Propietario</b></td><td>Todo. Es quien creó la academia.</td></tr>
+    <tr><td><b>Administrador</b></td><td>Gestiona empleados, estructura, cursos, carrera y ajustes.</td></tr>
+    <tr><td><b>Gerente</b></td><td>Ve personas y reportes, asigna capacitación y quita asignaciones.</td></tr>
+    <tr><td><b>Empleado</b></td><td>Solo su propio aprendizaje, sus certificados y su carrera.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="cursos"><div class="n">05</div><h2>Cursos, evaluaciones y certificados</h2>
+  <ul>
+    <li><b>Estructura:</b> curso → módulos → lecciones. Las lecciones son de video, texto, documento o evaluación.</li>
+    <li><b>Ver no es aprobar.</b> Las lecciones de contenido cuentan cuando el empleado las marca como completadas. Las evaluaciones solo cuentan si se aprueban.</li>
+    <li><b>Calificación segura:</b> las respuestas correctas se guardan en el servidor y nunca llegan al navegador del empleado.</li>
+    <li><b>Reglas por curso:</b> puntaje mínimo (80% por defecto), intentos por evaluación (3 por defecto) y vigencia del certificado en meses.</li>
+    <li><b>Sin intentos:</b> el administrador puede darle otro intento desde la ficha del empleado.</li>
+    <li><b>Certificado automático:</b> se emite al completar todas las lecciones obligatorias, con un número único (MOYA-XXXX-XXXXXXXX) verificable públicamente.</li>
+    <li><b>Programas por puesto:</b> los cursos vinculados a un puesto se asignan solos cuando alguien entra o pasa a ese puesto.</li>
+    <li><b>Recordatorios:</b> cada hora la plataforma avisa antes del vencimiento, cuando ya está vencido y cuando un certificado está por expirar. Los días se configuran en Company settings.</li>
+  </ul>
+  <div class="callout info">Archivos: hasta 50 MB por archivo. Para videos largos conviene subirlos a YouTube (no listado) o Vimeo y pegar el enlace.</div>
+</section>
+
+<section id="carrera"><div class="n">06</div><h2>Career Blueprint</h2>
+  <p>Cada empresa define rutas de carrera con niveles. Por ejemplo: <b>Vendedor Junior → Vendedor → Vendedor Senior → Líder de equipo</b>. Cada nivel se vincula a un puesto y tiene requisitos: completar ciertos cursos o tener ciertos certificados vigentes.</p>
+  <ul>
+    <li>El empleado ve dónde está, cuál es el siguiente nivel y el porcentaje de requisitos cumplidos.</li>
+    <li>Cuando llega al 100%, la empresa ve a esa persona como <b>lista para evaluación</b> en el panel.</li>
+    <li>El porcentaje no es una promesa de ascenso: la decisión siempre es de la empresa.</li>
+  </ul>
+</section>
+
+<section id="planes"><div class="n">07</div><h2>Planes y cobro</h2>
+  <div class="tw"><table><thead><tr><th>Plan</th><th>Empleados</th><th>Departamentos</th><th>Career Blueprint</th><th>Mensual</th><th>Anual</th><th>Empleado extra</th></tr></thead><tbody>
+    <tr><td><b>Starter</b></td><td class="num">10</td><td class="num">3</td><td>1 ruta</td><td class="num">$99</td><td class="num">$990</td><td class="num">$8</td></tr>
+    <tr><td><b>Growth</b></td><td class="num">30</td><td>Ilimitados</td><td>Completo</td><td class="num">$249</td><td class="num">$2,490</td><td class="num">$6</td></tr>
+    <tr><td><b>Professional</b></td><td class="num">75</td><td>Ilimitados</td><td>Completo</td><td class="num">$499</td><td class="num">$4,990</td><td class="num">$5</td></tr>
+  </tbody></table></div>
+  <p>Todos los planes empiezan con 14 días gratis. Los precios y límites se cambian en el Super Admin, en <b>Plans &amp; pricing</b>, sin programar.</p>
+  <h3>Cómo se cobra hoy</h3>
+  <ol>
+    <li>La empresa se registra y usa la prueba gratis.</li>
+    <li>Moya le cobra por el medio que ya usa (transferencia, Zelle, factura, enlace de pago).</li>
+    <li>En <b>Companies → Subscription</b>, Moya elige el plan, marca el estado <b>Active</b> y pone la fecha en que termina el período pagado.</li>
+    <li>Si la prueba o el período terminan (con 7 días de gracia), la academia pasa sola a <b>solo lectura</b>. No se borra nada, y al reactivarla todo sigue igual.</li>
+  </ol>
+</section>
+
+<section id="seguridad"><div class="n">08</div><h2>Datos y seguridad</h2>
+  <ul>
+    <li><b>Aislamiento por empresa:</b> cada empresa solo puede ver sus datos. Lo garantiza la base de datos misma, no solo la pantalla.</li>
+    <li><b>Privacidad del empleado:</b> cada empleado solo ve su propia información. Los gerentes y administradores ven la de su empresa.</li>
+    <li><b>Moya no ve los datos de capacitación de los empleados.</b> El Super Admin solo ve información a nivel empresa: plan, número de personas, cursos y almacenamiento.</li>
+    <li><b>Archivos privados:</b> se guardan en una carpeta por empresa y se abren con enlaces que expiran.</li>
+    <li><b>Los datos son de la empresa:</b> puede exportar todo en cualquier momento desde Company settings → Export all data.</li>
+    <li><b>Separado del CRM:</b> las cuentas de la academia no tienen acceso al panel de administración de moyacompany.com.</li>
+  </ul>
+</section>
+
+<section id="pendiente"><div class="n">09</div><h2>Pendientes y próximos pasos</h2>
+  <div class="tw"><table><thead><tr><th>Tema</th><th>Hoy</th><th>Siguiente paso</th></tr></thead><tbody>
+    <tr><td><b>Correo de invitaciones</b></td><td>Enlace copiado y enviado por correo o WhatsApp desde el equipo de quien invita.</td><td>Conectar un servicio de correo (por ejemplo Resend o SendGrid) con el dominio moyacompany.com.</td></tr>
+    <tr><td><b>Correo de recuperar contraseña</b></td><td>Lo envía el sistema por defecto, con un límite bajo de envíos por hora.</td><td>El mismo servicio de correo lo resuelve.</td></tr>
+    <tr><td><b>Cobro con tarjeta</b></td><td>Activación manual desde el Super Admin.</td><td>Conectar Stripe para cobro automático, renovación y facturas.</td></tr>
+    <tr><td><b>DGP Academy</b></td><td>Aún tiene la sección de empresas.</td><td>Quitarla de academy.dgpglobalgroup.com y enlazar a M.O.Y.A. Academy.</td></tr>
+    <tr><td><b>Enlace en el sitio</b></td><td>La academia no aparece todavía en el menú de moyacompany.com.</td><td>Agregar “Academy” al menú cuando Moya lo apruebe.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="mensaje"><div class="n">10</div><h2>Mensaje listo para enviar a clientes</h2>
+  <p>Texto para enviar a una empresa interesada:</p>
+  <div class="msg" id="msg">Hola,
+
+Le presentamos M.O.Y.A. Academy, la academia de capacitación para su empresa, de Moya &amp; Co.
+
+Con ella usted puede:
+• Crear cursos con videos, manuales y evaluaciones.
+• Asignar capacitación a su equipo con fecha límite y recordatorios automáticos.
+• Medir lo que cada persona realmente aprende.
+• Emitir certificados automáticos y verificables.
+• Mostrar a cada empleado su ruta de carrera dentro de la empresa.
+
+Funciona en celular y computadora, en inglés y español.
+
+Pruébela 14 días gratis, sin tarjeta:
+https://moyacompany.com/academy/
+
+Quedamos atentos para ayudarle a configurarla.
+Moya &amp; Co., LLC · info@moyacompany.com</div>
+  <button class="btn btn-ghost btn-sm copy" id="copy" type="button">Copiar mensaje</button>
+</section>
+
+<section id="preguntas"><div class="n">11</div><h2>Preguntas frecuentes</h2>
+  <h3>¿Qué pasa si una empresa llega al límite de empleados?</h3><p>La plataforma no deja invitar más y muestra un aviso. Moya puede subirla de plan o agregar empleados extra desde Subscription.</p>
+  <h3>¿Se pierde algo si un empleado cambia de puesto o se desactiva?</h3><p>No. Su historial de cursos, evaluaciones y certificados se conserva. Al desactivarlo, libera un cupo.</p>
+  <h3>¿Un empleado puede estar en dos empresas?</h3><p>Sí, con el mismo correo. Elige la empresa en el menú.</p>
+  <h3>¿Qué ve un cliente cuando recibe un certificado?</h3><p>Un certificado imprimible con número único. Cualquiera puede verificarlo en moyacompany.com/academy/app/#/verify.</p>
+  <h3>¿Se pueden cambiar los precios?</h3><p>Sí, desde Plans &amp; pricing. El cambio se aplica de inmediato a las empresas en ese plan.</p>
+</section>
+</main>
+</div>
+<footer><div class="w">© <span id="y"></span> Moya &amp; Co., LLC · M.O.Y.A. Academy · En alianza con DGP Global Group</div></footer>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('copy').onclick = function () {
+  var t = document.getElementById('msg').innerText, b = this;
+  navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar mensaje'; }, 2000); });
+};
+</script>
+</body>
+</html>

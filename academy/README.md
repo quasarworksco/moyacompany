@@ -9,6 +9,7 @@ que queda como plataforma educativa para personas. Ambas marcas siguen en alianz
 ```
 academy/
   index.html      Página del producto (EN/ES): beneficios, planes, registro.
+  guia/           Guía del proyecto para Moya & Co. (enlaces, cómo empezar, planes, pendientes).
   app/            La plataforma (SPA sin build, módulos ES):
     core.js       Conexión Supabase, sesión, idioma, rutas, menú, diálogos.
     auth.js       Entrar, registrar empresa, recuperar contraseña, invitaciones, verificar certificado.
