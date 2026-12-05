@@ -740,3 +740,8 @@ button,.tecla,.fila,.tab{touch-action:manipulation}
   font-size:.88rem;color:var(--navy)}
 .cuenta__item:hover{background:#f3f6ff}
 .cuenta__item--salir{color:var(--bad)}
+
+/* Academy: tabla de empresas */
+.tablewrap--ac{max-height:none}
+.tablewrap--ac th,.tablewrap--ac td{text-align:left;vertical-align:top}
+.tablewrap--ac small{color:var(--ink-soft)}

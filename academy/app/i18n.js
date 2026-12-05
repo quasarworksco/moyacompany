@@ -1,5 +1,6 @@
 /* Traducciones al español (la clave es el texto en inglés) */
 export const ES = {
+"The owner always keeps full access to the company.": "El propietario siempre conserva el acceso completo a la empresa.",
 "# Heading\nWrite paragraphs separated by a blank line.\n- Use dashes for lists": "# Título\nEscribe párrafos separados por una línea en blanco.\n- Usa guiones para listas",
 "1 path (basic)": "1 ruta (básico)",
 "14-day free trial. No credit card required.": "Prueba gratis de 14 días. Sin tarjeta de crédito.",

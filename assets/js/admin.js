@@ -16,7 +16,7 @@ const nf = new Intl.NumberFormat('es-MX');
 /* Los módulos son los que la base conoce en puede(); 'resumen' no es un
    módulo: es la portada, y enseña sólo lo que cada módulo permita. */
 const MODULOS = ['metricas', 'llamadas', 'contactos', 'contenido'];
-const VISTAS = ['resumen', ...MODULOS, 'redes', 'ajustes', 'equipo'];
+const VISTAS = ['resumen', ...MODULOS, 'redes', 'ajustes', 'equipo', 'academy'];
 /* Quien entra con usuario (sin @) tiene la cuenta usuario@equipo.moyacompany.com,
    la misma que crea la función «equipo». */
 const DOMINIO_EQUIPO = 'equipo.moyacompany.com';
@@ -58,14 +58,16 @@ async function aplicarSesion(s) {
   if (!s) return mostrarAcceso();
 
   // La base decide: si no hay fila en admins, puede() devuelve false para todo.
-  const [respuestas, principal, yo] = await Promise.all([
+  const [respuestas, principal, yo, academia] = await Promise.all([
     Promise.all(MODULOS.map((m) => sb.rpc('puede', { modulo: m }))), sb.rpc('es_principal'),
-    sb.from('admins').select('nombre,debe_cambiar').eq('user_id', s.user.id).maybeSingle()]);
+    sb.from('admins').select('nombre,debe_cambiar').eq('user_id', s.user.id).maybeSingle(),
+    sb.rpc('ac_is_platform')]);
   MODULOS.forEach((m, i) => { permisos[m] = respuestas[i].data === true; });
   // Equipo y Ajustes (claves) sólo los administra la cuenta principal
   permisos.ajustes = permisos.equipo = principal.data === true;
   permisos.resumen = MODULOS.some((m) => permisos[m]);
   permisos.redes = permisos.contenido;   // las redes cuelgan del módulo de contenido
+  permisos.academy = academia.data === true;   // Super Admin de M.O.Y.A. Academy
 
   if (!permisos.resumen) {
     await sb.auth.signOut();
@@ -172,7 +174,7 @@ $('logout').addEventListener('click', salir);
 $('logoutMovil').addEventListener('click', salir);
 
 /* ---------- 2. Navegación ---------- */
-const EXTRAS = ['metricas', 'redes', 'ajustes', 'equipo'];   // en el móvil van en «Más»
+const EXTRAS = ['metricas', 'redes', 'ajustes', 'equipo', 'academy'];   // en el móvil van en «Más»
 function irA(vista) {
   cerrarHoja();
   cerrarMas();
@@ -189,6 +191,7 @@ function irA(vista) {
   if (vista === 'redes')     cargarRedes();
   if (vista === 'ajustes')   cargarAjustes();
   if (vista === 'equipo')    cargarEquipo();
+  if (vista === 'academy')   cargarAcademy();
 }
 $('tabs').addEventListener('click', (e) => {
   const t = e.target.closest('.tab');
@@ -2370,3 +2373,25 @@ async function borrarMiembro(m) {
 }
 
 arranque();
+
+/* ---------- 12. M.O.Y.A. Academy — empresas registradas ----------
+   Sólo la ve el Super Admin de la academia (ac_is_platform en la base).
+   Muestra datos a nivel empresa; se administra dentro de la Academy. */
+async function cargarAcademy() {
+  const [ov, planes] = await Promise.all([sb.rpc('ac_platform_overview'), sb.from('ac_plans').select('id,name,max_employees')]);
+  if (ov.error || !ov.data) { $('acTabla').innerHTML = '<p style="padding:1rem">No se pudo cargar la academia.</p>'; return; }
+  const cs = ov.data.companies || [], pl = Object.fromEntries((planes.data || []).map((p) => [p.id, p]));
+  const usd = (n) => '$' + nf.format(Number(n || 0));
+  const fecha = (x) => (x ? new Date(x).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
+  const est = { trialing: ['Prueba gratis', 'pill--ia'], active: ['Activa', 'pill--ok'], past_due: ['Pago pendiente', 'pill--av'], restricted: ['Solo lectura', 'pill--mal'], canceled: ['Cancelada', 'pill--mal'] };
+  const mrr = cs.reduce((t, c) => t + Number(c.mrr || 0), 0);
+  $('acKpis').innerHTML = [['Empresas', nf.format(cs.length)], ['Activas (pagando)', nf.format(cs.filter((c) => c.status === 'active').length)],
+    ['En prueba gratis', nf.format(cs.filter((c) => c.status === 'trialing').length)], ['Usuarios', nf.format(ov.data.users || 0)], ['Ingreso mensual', usd(mrr)]]
+    .map(([k, v]) => `<article class="kpi"><p class="kpi__label">${k}</p><p class="kpi__value">${v}</p><p class="kpi__delta"></p></article>`).join('');
+  $('acTabla').innerHTML = cs.length ? '<table><thead><tr><th>Empresa</th><th>Propietario</th><th>Plan</th><th>Estado</th><th>Empleados</th><th>Cursos</th><th>Vence</th><th>Registro</th></tr></thead><tbody>' +
+    cs.map((c) => { const e = est[c.status] || [c.status, '']; const lim = (pl[c.plan_id]?.max_employees || 0) + (c.extra_employees || 0);
+      return `<tr><td><b>${escapar(c.name)}</b><br><small>${escapar(c.industry || '')}</small></td><td>${escapar(c.owner_email || '—')}</td>
+        <td>${escapar(pl[c.plan_id]?.name || c.plan_id)} · ${c.interval === 'year' ? 'anual' : 'mensual'}</td><td><span class="pill ${e[1]}">${e[0]}</span></td>
+        <td>${c.employees} / ${lim}</td><td>${c.courses}</td><td>${fecha(c.status === 'trialing' ? c.trial_ends_at : c.period_end)}</td><td>${fecha(c.created_at)}</td></tr>`; }).join('') + '</tbody></table>'
+    : '<p style="padding:1rem">Todavía no hay empresas registradas.</p>';
+}

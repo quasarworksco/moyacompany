@@ -1,5 +1,5 @@
 /* M.O.Y.A. Platform (Super Admin de Moya & Co.): empresas, suscripciones y planes */
-import { sb, S, t, esc, ic, on, go, $, $$, q, head, empty, dialog, toast, fail, tag, fmtDate, money, download, csv, isoDay } from './core.js';
+import { sb, S, t, esc, ic, on, go, $, $$, q, head, empty, dialog, toast, fail, tag, fmtDate, money, download, csv, isoDay, loadOrg } from './core.js';
 
 const ST = () => ({ trialing: [t('Free trial'), 'tag-blue'], active: [t('Active'), 'tag-green'], past_due: [t('Payment pending'), 'tag-amber'], restricted: [t('Read-only'), 'tag-red'], canceled: [t('Canceled'), 'tag-red'] });
 
@@ -50,6 +50,7 @@ async function subDlg(id) {
     onSubmit: async (f) => {
       const v = Object.fromEntries(new FormData(f));
       await q(sb.rpc('ac_platform_set_org', { p_org: id, p_plan: v.plan, p_status: v.status, p_interval: v.interval, p_extra: Number(v.extra) || 0, p_period_end: v.period_end ? v.period_end + 'T23:59:59Z' : null }));
+      if (S.m?.org_id === id) await loadOrg();
       toast(t('Saved')); go(location.hash);
     } });
 }
@@ -85,6 +86,7 @@ async function planDlg(id) {
         price_yearly: num(v.price_yearly) || 0, price_extra_employee: num(v.price_extra_employee) || 0, trial_days: num(v.trial_days) ?? 14, position: num(v.position) ?? 10, features: { ...(p?.features || {}), career: v.career } };
       if (p) await q(sb.from('ac_plans').update(row).eq('id', p.id));
       else { if (!/^[a-z0-9_-]+$/.test(v.id)) throw new Error(t('ID: lowercase letters, numbers and dashes only.')); await q(sb.from('ac_plans').insert({ ...row, id: v.id })); }
+      if (S.m) await loadOrg();
       toast(t('Saved')); go('#/platform/plans');
     } });
 }

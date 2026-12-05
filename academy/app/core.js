@@ -182,7 +182,7 @@ export async function loadContext() {
   await loadOrg();
 }
 export async function loadOrg() {
-  S.org = null; S.plan = null;
+  S.org = null; S.plan = null; S.orgAt = Date.now();
   if (!S.m) return;
   S.org = await q(sb.from('ac_orgs').select('*').eq('id', S.m.org_id).single());
   S.plan = await q(sb.from('ac_plans').select('*').eq('id', S.org.plan_id).single());
@@ -214,6 +214,8 @@ export async function route() {
   const r = routes.find((x) => x.re.test(h)) || routes.find((x) => x.notFound);
   const args = h.match(r.re)?.slice(1).map(decodeURIComponent) || [];
   if (!r.public && !S.user) { sessionStorage.setItem('moya-academy-after', '#' + h); return go('#/login'); }
+  // El plan y el estado de la empresa pueden cambiar (Super Admin, vencimientos): se refrescan al navegar
+  if (!r.public && S.m && Date.now() - (S.orgAt || 0) > 15000) { try { await loadOrg(); } catch (e) { console.error(e); } if (my !== busy) return; }
   const root = $('#app');
   try {
     const html = await r.view(...args);

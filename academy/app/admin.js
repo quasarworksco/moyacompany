@@ -154,7 +154,7 @@ on('/employee/:id', async (id) => {
   const sp = careerSpot(e, d.paths, d.levels, d.reqs, d.enrollments, d.certs);
   const failed = {};
   for (const a of d.attempts.filter((a) => a.employee_id === id)) (failed[a.lesson_id] ||= []).push(a);
-  const canEdit = isAdmin() && e.role !== 'owner' && writable();
+  const canEdit = isAdmin() && writable() && (e.role !== 'owner' || S.m.role === 'owner');
   let h = `<a class="back" href="#/employees">${ic('left')}${t('Employees')}</a>` + head(`${esc(e.full_name)}`, `${esc(e.email)} · ${esc(roleName(e.role))} · ${statusTag(e.status)}`,
     `${e.status === 'invited' && isAdmin() ? `<button class="btn btn-ghost btn-sm" id="re-inv">${t('New invitation link')}</button>` : ''}${canEdit ? `<button class="btn btn-primary btn-sm" id="ed-emp">${ic('edit')}${t('Edit')}</button>` : ''}`);
   h += `<div class="kpis k4"><div class="kpi"><small>${t('Department')}</small><b style="font-size:18px">${esc(dep[e.department_id]?.name || '—')}</b></div>
@@ -190,13 +190,15 @@ async function editEmployee(id) {
     body: `<label class="f"><span>${t('Full name')}</span><input class="in" name="full_name" value="${esc(e.full_name)}" required></label>
       <div class="row2"><label class="f"><span>${t('Department')}</span><select class="in" name="department_id">${opts(d.depts.map((x) => ({ id: x.id, label: x.name })), e.department_id, '—')}</select></label>
       <label class="f"><span>${t('Position')}</span><select class="in" name="position_id">${opts(d.positions.map((x) => ({ id: x.id, label: x.title })), e.position_id, '—')}</select></label></div>
-      <div class="row2"><label class="f"><span>${t('Role')}</span><select class="in" name="role">${['employee', 'manager', 'admin'].map((r) => `<option value="${r}"${r === e.role ? ' selected' : ''}>${roleName(r)}</option>`).join('')}</select></label>
+      ${e.role === 'owner' ? `<p class="muted">${t('The owner always keeps full access to the company.')}</p>` : `<div class="row2"><label class="f"><span>${t('Role')}</span><select class="in" name="role">${['employee', 'manager', 'admin'].map((r) => `<option value="${r}"${r === e.role ? ' selected' : ''}>${roleName(r)}</option>`).join('')}</select></label>
       <label class="f"><span>${t('Status')}</span><select class="in" name="status">${(e.status === 'invited' ? ['invited', 'inactive'] : ['active', 'inactive']).map((s) => `<option value="${s}"${s === e.status ? ' selected' : ''}>${t(s[0].toUpperCase() + s.slice(1))}</option>`).join('')}</select></label></div>
-      <p class="muted">${t('Inactive employees lose access and free a seat. Their history is kept.')}</p>`,
+      <p class="muted">${t('Inactive employees lose access and free a seat. Their history is kept.')}</p>`}`,
     onSubmit: async (f) => {
       const v = Object.fromEntries(new FormData(f));
       v.department_id ||= null; v.position_id ||= null;
+      if (e.role === 'owner') { delete v.role; delete v.status; }
       await q(sb.from('ac_employees').update(v).eq('id', id));
+      if (e.id === S.m.employee_id) { S.m.full_name = v.full_name; }
       toast(t('Saved')); go(location.hash); return true;
     } });
 }
@@ -481,7 +483,7 @@ on('/settings', async () => {
   const [audit, plans, cnt] = await Promise.all([
     q(sb.from('ac_audit').select('*').eq('org_id', S.m.org_id).order('created_at', { ascending: false }).limit(30)),
     q(sb.from('ac_plans').select('*').order('position')),
-    q(sb.from('ac_employees').select('id', { count: 'exact', head: true }).eq('org_id', S.m.org_id).neq('status', 'inactive')).catch(() => null)]);
+    sb.from('ac_employees').select('id', { count: 'exact', head: true }).eq('org_id', S.m.org_id).neq('status', 'inactive')]);
   const s = S.org.settings || {};
   const stName = { trialing: t('Free trial'), active: t('Active'), past_due: t('Payment pending'), restricted: t('Read-only'), canceled: t('Canceled') }[S.org.status];
   let h = head(t('Company settings'));
@@ -498,7 +500,7 @@ on('/settings', async () => {
       <li><div class="grow">${t('Status')}</div>${tag(stName, S.org.status === 'active' ? 'tag-green' : S.org.status === 'trialing' ? 'tag-blue' : 'tag-red')}</li>
       ${S.org.status === 'trialing' ? `<li><div class="grow">${t('Trial ends')}</div><b>${fmtDate(S.org.trial_ends_at)}</b></li>` : ''}
       ${S.org.period_end ? `<li><div class="grow">${t('Current period ends')}</div><b>${fmtDate(S.org.period_end)}</b></li>` : ''}
-      <li><div class="grow">${t('Seats')}</div><b>${cnt?.count ?? '—'} / ${S.plan.max_employees + (S.org.extra_employees || 0)}</b></li></ul>
+      <li><div class="grow">${t('Seats')}</div><b>${cnt?.count ?? 0} / ${S.plan.max_employees + (S.org.extra_employees || 0)}</b></li></ul>
       <h2 style="font-size:16px;margin:18px 0 8px">${t('Available plans')}</h2>
       <div class="tw"><table class="t"><thead><tr><th>${t('Plan')}</th><th>${t('Employees')}</th><th>${t('Monthly')}</th><th>${t('Yearly')}</th></tr></thead><tbody>
       ${plans.map((p) => `<tr><td><b>${esc(p.name)}</b>${p.id === S.plan.id ? ' ' + tag(t('Current'), 'tag-blue') : ''}</td><td class="num">${p.max_employees}</td><td class="num">${money(p.price_monthly)}</td><td class="num">${money(p.price_yearly)}</td></tr>`).join('')}</tbody></table></div>

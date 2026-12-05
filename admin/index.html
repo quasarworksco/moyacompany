@@ -89,6 +89,7 @@
         <button class="tab tab--extra" type="button" data-vista="redes"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span class="tab__largo">Redes</span><span class="tab__corto">Redes</span></button>
         <button class="tab tab--extra" type="button" data-vista="ajustes" hidden><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="tab__largo">Ajustes</span><span class="tab__corto">Ajustes</span></button>
         <button class="tab tab--extra" type="button" data-vista="equipo" hidden><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="4.8" cy="10" r="2.2"/><circle cx="19.2" cy="10" r="2.2"/></svg><span class="tab__largo">Equipo</span><span class="tab__corto">Equipo</span></button>
+        <button class="tab tab--extra" type="button" data-vista="academy" hidden><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/></svg><span class="tab__largo">Academy</span><span class="tab__corto">Academy</span></button>
         <!-- sólo en el móvil: lo que no cabe en la barra de abajo -->
         <button class="tab tab--mas" type="button" id="btnMas" aria-haspopup="menu" aria-expanded="false"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="tab__corto">Más</span></button>
       </nav>
@@ -113,6 +114,7 @@
       <button class="mas__item" type="button" role="menuitem" data-vista="redes"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>Redes</button>
       <button class="mas__item" type="button" role="menuitem" data-vista="ajustes"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
       <button class="mas__item" type="button" role="menuitem" data-vista="equipo"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="4.8" cy="10" r="2.2"/><circle cx="19.2" cy="10" r="2.2"/></svg>Equipo</button>
+      <button class="mas__item" type="button" role="menuitem" data-vista="academy"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/></svg>Academy</button>
       <button class="mas__item" type="button" role="menuitem" id="miContrasenaMovil"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Mi contraseña</button>
       <button class="mas__item mas__item--salir" type="button" role="menuitem" id="logoutMovil">Salir</button>
     </div>
@@ -402,6 +404,25 @@
           <p class="detalle__vacio">Elige a alguien del equipo, o da de alta a un miembro nuevo.</p>
         </section>
       </div>
+    </div>
+
+    <!-- ---------- ACADEMY (M.O.Y.A. Academy: empresas registradas) ---------- -->
+    <div class="vista" id="vista-academy" hidden>
+      <div class="vista__head">
+        <div>
+          <h1 class="vista__title">M.O.Y.A. Academy</h1>
+          <p class="vista__sub">Empresas registradas en la academia, su plan y su estado.</p>
+        </div>
+        <div class="vista__acciones">
+          <a class="abtn abtn--primary" href="../academy/app/#/platform" target="_blank" rel="noopener">Administrar en la Academy</a>
+        </div>
+      </div>
+      <div class="kpis kpis--4" id="acKpis"></div>
+      <section class="panel" style="margin-top:1.1rem">
+        <header class="panel__head"><h2 class="panel__title">Empresas</h2></header>
+        <div class="tablewrap tablewrap--ac" id="acTabla"><p style="padding:1rem">Cargando…</p></div>
+        <p class="vista__sub" style="margin-top:.8rem">Para cambiar el plan o activar una empresa, abre «Administrar en la Academy» y entra con esta misma cuenta.</p>
+      </section>
     </div>
 
     <!-- ---------- AJUSTES (sólo la cuenta principal) ---------- -->
