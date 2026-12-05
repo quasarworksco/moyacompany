@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M.O.Y.A. Academy — Clickable prototype</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/img/moya-mark-sm.png" type="image/png">
+<link rel="stylesheet" href="../assets/moya.css">
+<style>
+  body { background: var(--bg2); }
+  .proto-bar { background: #fff8e6; color: #6b4a00; font-size: 13px; text-align: center; padding: 6px 12px; border-bottom: 1px solid #f1dfb0; }
+  .proto-bar a { color: inherit; font-weight: 600; }
+  .switch { display: flex; gap: 6px; justify-content: center; padding: 10px; background: var(--navy); flex-wrap: wrap; }
+  .switch button { border: 1px solid rgba(255,255,255,.25); background: transparent; color: #dbe4ff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+  .switch button[aria-pressed="true"] { background: #fff; color: var(--navy); border-color: #fff; }
+  .switch span { color: #9fb0e0; font-size: 13px; align-self: center; margin-right: 4px; }
+
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 92px); }
+  .side { background: #fff; border-right: 1px solid var(--border); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .side .org { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+  .side .org .logo { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; flex: none; }
+  .side .org b { display: block; font-size: 14.5px; color: var(--navy); line-height: 1.2; }
+  .side .org small { color: var(--text3); font-size: 12.5px; }
+  .side button.nav { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; padding: 9px 10px; border-radius: 9px; color: var(--text2); font-size: 14.5px; font-weight: 500; }
+  .side button.nav:hover { background: var(--bg2); }
+  .side button.nav[aria-current="page"] { background: var(--blue-soft); color: var(--blue-h); font-weight: 600; }
+  .side .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text3); padding: 12px 10px 4px; font-weight: 600; }
+  .side .foot { margin-top: auto; font-size: 12px; color: var(--text3); padding: 12px 10px 0; display: flex; align-items: center; gap: 8px; }
+  .side .foot img { width: 22px; }
+
+  .main { padding: 28px 32px 48px; min-width: 0; }
+  .ph { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .ph h1 { font-size: 26px; } .ph p { color: var(--text2); margin-top: 4px; }
+  .ph .act { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpis.k4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+  .kpi small { color: var(--text3); font-size: 12.5px; font-weight: 600; display: block; }
+  .kpi b { font-size: 28px; color: var(--navy); letter-spacing: -.02em; display: block; margin-top: 4px; }
+  .kpi em { font-style: normal; font-size: 12.5px; color: var(--green); font-weight: 600; }
+  .kpi em.bad { color: var(--red); }
+
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; }
+  .panel h2 { font-size: 17px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .panel h2 .tag { margin-left: auto; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .cols.even { grid-template-columns: 1fr 1fr; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .tw { overflow-x: auto; }
+  .who { display: flex; align-items: center; gap: 10px; }
+  .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: #fff; flex: none; }
+  .who small { display: block; color: var(--text3); font-size: 12.5px; }
+  .mini { display: flex; align-items: center; gap: 8px; min-width: 120px; } .mini .bar { flex: 1; } .mini span { font-size: 13px; font-family: var(--mono); color: var(--text2); width: 38px; text-align: right; }
+
+  .hbars .row { display: grid; grid-template-columns: 110px 1fr 44px; gap: 10px; align-items: center; margin: 9px 0; font-size: 14px; }
+  .hbars .row span:last-child { font-family: var(--mono); font-size: 13px; text-align: right; }
+  .list li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+  .list { list-style: none; margin: 0; padding: 0; } .list li:last-child { border-bottom: 0; }
+  .list small { display: block; color: var(--text3); font-size: 12.5px; }
+
+  /* Course builder */
+  .builder { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+  .mod-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 12px; }
+  .mod-card header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .mod-card header b { color: var(--navy); }
+  .mod-card header .handle { color: var(--text3); cursor: grab; }
+  .lesson-row { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+  .lesson-row:last-child { border-bottom: 0; }
+  .lesson-row .req { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text3); }
+  .add-row { display: flex; gap: 8px; padding: 10px 16px; flex-wrap: wrap; }
+  .add-row input, .add-row select, .fld input, .fld select { border: 1px solid var(--border2); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; background: #fff; }
+  .add-row input { flex: 1; min-width: 160px; }
+  .fld { display: grid; gap: 4px; margin-bottom: 12px; font-size: 13.5px; color: var(--text2); font-weight: 600; }
+  .switchline { display: flex; align-items: center; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+
+  /* Career */
+  .path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; position: relative; }
+  .lvl { background: #fff; border: 2px solid var(--border); border-radius: var(--r); padding: 16px; position: relative; }
+  .lvl.done { border-color: var(--green); } .lvl.current { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+  .lvl .rank { font-family: var(--mono); font-size: 12px; color: var(--text3); font-weight: 600; }
+  .lvl h3 { font-size: 15.5px; margin: 4px 0 10px; }
+  .lvl ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+  .lvl li { display: flex; gap: 7px; align-items: flex-start; padding: 3px 0; color: var(--text2); }
+  .lvl li .ck { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 2px; border: 1.5px solid var(--border2); display: grid; place-items: center; font-size: 10px; color: #fff; }
+  .lvl li.ok .ck { background: var(--green); border-color: var(--green); }
+  .lvl .badge { position: absolute; top: -11px; right: 12px; }
+
+  /* Employee */
+  .welcome { background: linear-gradient(120deg, var(--navy), #2a55d6); color: #fff; border-radius: var(--r-lg); padding: 26px 28px; display: flex; gap: 24px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+  .welcome h1 { color: #fff; font-size: 26px; } .welcome p { color: #d6e0ff; margin-top: 4px; }
+  .welcome .cont { margin-left: auto; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: var(--r); padding: 14px 16px; min-width: 260px; }
+  .welcome .cont small { color: #b9c8f5; font-size: 12.5px; } .welcome .cont b { display: block; margin: 2px 0 10px; }
+  .welcome .bar { background: rgba(255,255,255,.2); } .welcome .bar > i { background: #fff; }
+  .courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ccard { background: #fff; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .ccard .cover { height: 84px; display: flex; align-items: flex-end; padding: 10px 14px; color: #fff; font-weight: 700; font-size: 13px; }
+  .ccard .body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .ccard h3 { font-size: 15.5px; } .ccard p { font-size: 13.5px; color: var(--text3); }
+  .ccard .btn { align-self: flex-start; margin-top: auto; }
+
+  /* Player */
+  .player { display: grid; grid-template-columns: 290px 1fr; gap: 16px; }
+  .outline { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 8px 0; align-self: start; }
+  .outline .m { padding: 10px 16px 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); font-weight: 700; }
+  .outline button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 16px; font-size: 14px; color: var(--text2); }
+  .outline button:hover { background: var(--bg2); }
+  .outline button[aria-current="true"] { background: var(--blue-soft); color: var(--blue-h); font-weight: 600; }
+  .st { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border2); flex: none; display: grid; place-items: center; font-size: 10px; color: #fff; }
+  .st.viewed { background: var(--sky); border-color: var(--sky); } .st.passed { background: var(--green); border-color: var(--green); }
+  .stage { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 22px; }
+  .video { aspect-ratio: 16/9; background: #0b1d55; border-radius: var(--r-sm); display: grid; place-items: center; color: #fff; position: relative; overflow: hidden; }
+  .video .play { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.15); border: 2px solid #fff; display: grid; place-items: center; }
+  .video .prog { position: absolute; left: 0; bottom: 0; height: 4px; background: #7fd19b; transition: width .2s; }
+  .doc-view { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 22px; background: var(--bg2); font-size: 15px; color: var(--text2); line-height: 1.7; }
+  .q { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px 16px; margin-bottom: 10px; }
+  .q p { font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .q label { display: flex; gap: 8px; align-items: center; padding: 4px 0; font-size: 14.5px; cursor: pointer; }
+  .q.right { border-color: var(--green); background: var(--green-bg); } .q.wrong { border-color: var(--red); background: var(--red-bg); }
+  .result { border-radius: var(--r-sm); padding: 14px 16px; margin-top: 12px; font-weight: 600; }
+  .result.pass { background: var(--green-bg); color: var(--green); } .result.fail { background: var(--red-bg); color: var(--red); }
+
+  .cert { border: 2px solid var(--gold); border-radius: var(--r); padding: 30px; text-align: center; background: linear-gradient(180deg, #fffdf6, #fff); }
+  .cert h2 { font-size: 24px; margin: 8px 0; } .cert .num { font-family: var(--mono); color: var(--gold); font-size: 13px; }
+
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 14.5px; opacity: 0; transition: .25s; pointer-events: none; z-index: 60; }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+
+  .lock { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--amber-bg); color: var(--amber); font-size: 14px; margin-top: 14px; }
+
+  .menu-btn { display: none; }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } .courses { grid-template-columns: 1fr 1fr; } .path { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .side { display: none; position: fixed; inset: 92px 0 0 0; z-index: 40; overflow: auto; }
+    .side.open { display: flex; }
+    .menu-btn { display: inline-flex; }
+    .main { padding: 18px 16px 40px; }
+    .cols, .cols.even, .builder, .player { grid-template-columns: 1fr; }
+    .kpis, .kpis.k4 { grid-template-columns: 1fr 1fr; }
+    .courses, .path { grid-template-columns: 1fr; }
+    .welcome .cont { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="proto-bar">Clickable prototype with sample data — not connected to a database yet. <a href="../">← Back to the architecture document</a></div>
+<div class="switch" role="group" aria-label="Portal">
+  <span>Portal:</span>
+  <button type="button" data-portal="super">A · Super Admin</button>
+  <button type="button" data-portal="admin">B · Business Admin</button>
+  <button type="button" data-portal="employee">C · Employee</button>
+</div>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   Sample data (one demo tenant + platform view)
+   ========================================================= */
+var COLORS = ['#2f63f0', '#5b32c9', '#137a3a', '#a85107', '#0b1d55', '#b42318', '#0369a1', '#4b7cf5'];
+var ORG = { name: 'Harbor Grill Group', plan: 'Growth', industry: 'Restaurants', color: '#a85107', initials: 'HG' };
+
+var DEPTS = [
+  { name: 'Kitchen', rate: 88 }, { name: 'Front of House', rate: 79 }, { name: 'Sales', rate: 74 }, { name: 'Management', rate: 92 }
+];
+var EMPLOYEES = [
+  { n: 'Ana Morales', pos: 'Sales Representative', d: 'Sales', p: 75, cert: 3, st: 'active', od: 0 },
+  { n: 'James Carter', pos: 'Line Cook', d: 'Kitchen', p: 92, cert: 4, st: 'active', od: 0 },
+  { n: 'Lucía Pérez', pos: 'Server', d: 'Front of House', p: 64, cert: 2, st: 'active', od: 1 },
+  { n: 'Michael Chen', pos: 'Junior Sales Representative', d: 'Sales', p: 40, cert: 1, st: 'active', od: 2 },
+  { n: 'Sofía Ramírez', pos: 'Shift Manager', d: 'Management', p: 100, cert: 5, st: 'active', od: 0 },
+  { n: 'David Brooks', pos: 'Host', d: 'Front of House', p: 12, cert: 0, st: 'invited', od: 1 },
+  { n: 'Valeria Ortiz', pos: 'Prep Cook', d: 'Kitchen', p: 85, cert: 3, st: 'active', od: 0 }
+];
+var COMPANIES = [
+  { n: 'Harbor Grill Group', ind: 'Restaurants', plan: 'Growth', emp: 35, st: 'active', mrr: 249 },
+  { n: 'Summit Builders LLC', ind: 'Construction', plan: 'Professional', emp: 71, st: 'active', mrr: 499 },
+  { n: 'Bright Smile Dental', ind: 'Healthcare', plan: 'Starter', emp: 9, st: 'trialing', mrr: 0 },
+  { n: 'Coastline Realty', ind: 'Real estate', plan: 'Growth', emp: 24, st: 'active', mrr: 249 },
+  { n: 'NovaTech Services', ind: 'IT services', plan: 'Starter', emp: 10, st: 'past_due', mrr: 99 },
+  { n: 'Moya & Company', ind: 'Consulting', plan: 'Professional', emp: 18, st: 'active', mrr: 499 }
+];
+
+// Course used by builder and player
+var COURSE = {
+  title: 'Customer Service Excellence', passing: 80,
+  modules: [
+    { t: 'Module 1 — Company Standards', l: [
+      { t: 'Company Values', k: 'video', req: true }, { t: 'Customer Expectations', k: 'pdf', req: true }, { t: 'Knowledge Quiz 1', k: 'quiz', req: true }] },
+    { t: 'Module 2 — Communication', l: [
+      { t: 'Communication Skills', k: 'video', req: true }, { t: 'Handling Complaints', k: 'text', req: true }, { t: 'Knowledge Quiz 2', k: 'quiz', req: true }] },
+    { t: 'Module 3 — CRM Procedures', l: [
+      { t: 'CRM Navigation', k: 'video', req: true }, { t: 'Data Entry Standards', k: 'pdf', req: false }, { t: 'Final Course Assessment', k: 'quiz', req: true }] }
+  ]
+};
+var QUIZ = [
+  { q: 'A guest says their order is wrong. What is the first step?', o: ['Explain why the kitchen made it that way', 'Apologize and listen to the full concern', 'Call the manager immediately'], a: 1 },
+  { q: 'Within how long should a complaint be logged in the CRM?', o: ['Same shift', 'Within one week', 'Only if the guest asks'], a: 0 },
+  { q: 'Which of our company values is about owning the outcome?', o: ['Hospitality', 'Accountability', 'Speed'], a: 1 }
+];
+var CAREER = [
+  { t: 'Junior Sales Representative', req: [['Sales Fundamentals', 1], ['CRM Basics', 1], ['Product Knowledge', 1]] },
+  { t: 'Sales Representative', req: [['Advanced Sales', 1], ['Negotiation', 1], ['Lead Management Certification', 1]] },
+  { t: 'Senior Sales Representative', req: [['Advanced Negotiation', 1], ['Pipeline Management', 0], ['Sales Strategy', 1], ['Customer Service Excellence', 1]] },
+  { t: 'Sales Team Leader', req: [['Leadership', 0], ['Coaching', 0], ['Team Performance', 0]] }
+];
+
+/* Employee progress state (persists in this browser) */
+var KEY = 'moya-proto-v1';
+var S = { prog: {}, quiz: null, cert: null, lesson: [0, 0], portal: 'admin', view: 'dashboard' };
+try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) S = Object.assign(S, saved); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+var ICONS = {
+  home: '<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.3 2.5 3.6 5.5"/>',
+  dept: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"/>',
+  assign: '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  cert: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>',
+  career: '<path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/>',
+  chart: '<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/>',
+  life: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/>',
+  play: '<path d="m8 5 11 7-11 7z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6v4H9z"/>'
+};
+function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function initials(n) { return n.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join(''); }
+function av(n, i) { return '<span class="av" style="background:' + COLORS[i % COLORS.length] + '">' + esc(initials(n)) + '</span>'; }
+function mini(p) { return '<div class="mini"><div class="bar' + (p >= 100 ? ' green' : '') + '"><i style="width:' + p + '%"></i></div><span>' + p + '%</span></div>'; }
+function kindTag(k) { return { video: '<span class="tag tag-blue">Video</span>', pdf: '<span class="tag">PDF</span>', text: '<span class="tag">Text</span>', quiz: '<span class="tag tag-violet">Assessment</span>' }[k]; }
+function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+
+/* =========================================================
+   Navigation per portal
+   ========================================================= */
+var NAV = {
+  super: { org: { name: 'M.O.Y.A. Platform', sub: 'Moya & Co. · Super Admin', color: '#0b1d55', initials: 'M' }, items: [
+    ['g', 'Business'], ['overview', 'Overview', 'chart'], ['companies', 'Companies', 'building'], ['plans', 'Plans & billing', 'card'],
+    ['g', 'Operations'], ['support', 'Support & incidents', 'life'], ['audit', 'Access & audit', 'shield']] },
+  admin: { org: { name: ORG.name, sub: 'Company Academy · ' + ORG.plan, color: ORG.color, initials: ORG.initials }, items: [
+    ['dashboard', 'Dashboard', 'home'], ['g', 'People'], ['employees', 'Employees', 'users'], ['departments', 'Departments & positions', 'dept'],
+    ['g', 'Academy'], ['builder', 'Course Builder', 'book'], ['assign', 'Training assignments', 'assign'], ['certs', 'Certifications', 'cert'],
+    ['g', 'Development'], ['career', 'Career Blueprint', 'career'], ['reports', 'Reports', 'chart'], ['settings', 'Company settings', 'gear']] },
+  employee: { org: { name: 'My Academy', sub: ORG.name, color: ORG.color, initials: ORG.initials }, items: [
+    ['mydash', 'My Dashboard', 'home'], ['player', 'Continue learning', 'play'], ['mycerts', 'My certifications', 'cert'], ['mycareer', 'My career path', 'career']] }
+};
+
+function renderSide() {
+  var n = NAV[S.portal], h = '<div class="org"><span class="logo" style="background:' + n.org.color + '">' + n.org.initials + '</span><div><b>' + esc(n.org.name) + '</b><small>' + esc(n.org.sub) + '</small></div></div>';
+  n.items.forEach(function (it) {
+    if (it[0] === 'g') h += '<div class="grp">' + it[1] + '</div>';
+    else h += '<button type="button" class="nav" data-view="' + it[0] + '"' + (S.view === it[0] ? ' aria-current="page"' : '') + '>' + ic(it[2]) + it[1] + '</button>';
+  });
+  h += '<div class="foot"><img src="../assets/img/moya-mark-sm.png" alt="">Powered by M.O.Y.A. Academy</div>';
+  document.getElementById('side').innerHTML = h;
+}
+function header(title, sub, act) {
+  return '<div class="ph"><button type="button" class="btn btn-ghost btn-sm menu-btn" id="menu-btn" aria-label="Menu">' + ic('menu') + '</button><div><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (act ? '<div class="act">' + act + '</div>' : '') + '</div>';
+}
+
+/* =========================================================
+   Progress model: viewed (content consumed) vs passed (knowledge evaluated)
+   ========================================================= */
+function lessonsFlat() { var a = []; COURSE.modules.forEach(function (m, mi) { m.l.forEach(function (l, li) { a.push({ mi: mi, li: li, l: l }); }); }); return a; }
+function stateOf(mi, li) { return S.prog[mi + '-' + li] || null; }
+function courseProgress() {
+  var req = lessonsFlat().filter(function (x) { return x.l.req; });
+  var done = req.filter(function (x) { var s = stateOf(x.mi, x.li); return x.l.k === 'quiz' ? s === 'passed' : !!s; });
+  return Math.round(done.length / req.length * 100);
+}
+function maybeCertify() {
+  if (!S.cert && courseProgress() === 100) {
+    S.cert = { num: 'MOYA-HG-' + Math.random().toString(36).slice(2, 8).toUpperCase(), date: new Date().toISOString().slice(0, 10) };
+    save(); toast('All requirements met — certificate issued automatically');
+  }
+}
+
+/* =========================================================
+   Views
+   ========================================================= */
+var V = {};
+
+/* ---- A · Super Admin ---- */
+V.overview = function () {
+  var mrr = COMPANIES.reduce(function (s, c) { return s + (c.st === 'active' ? c.mrr : 0); }, 0);
+  var h = header('Platform overview', 'Business metrics for M.O.Y.A. Academy. No access to employees’ private learning data.');
+  h += '<div class="kpis"><div class="kpi"><small>Companies</small><b>' + COMPANIES.length + '</b><em>+2 this month</em></div><div class="kpi"><small>Active</small><b>' + COMPANIES.filter(function (c) { return c.st === 'active'; }).length + '</b></div><div class="kpi"><small>In trial</small><b>1</b></div><div class="kpi"><small>Total users</small><b>' + COMPANIES.reduce(function (s, c) { return s + c.emp; }, 0) + '</b></div><div class="kpi"><small>MRR</small><b>$' + mrr.toLocaleString() + '</b><em>+12%</em></div><div class="kpi"><small>Past due</small><b>1</b><em class="bad">needs follow-up</em></div></div>';
+  h += '<div class="cols"><div class="panel"><h2>MRR — last 6 months</h2><div class="hbars">' + [['Jul', 600], ['Aug', 850], ['Sep', 997], ['Oct', 1246], ['Nov', 1346], ['Dec', mrr]].map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar"><i style="width:' + (r[1] / 1700 * 100) + '%"></i></div><span>$' + r[1] + '</span></div>'; }).join('') + '</div></div>';
+  h += '<div class="panel"><h2>Plans contracted</h2><div class="hbars">' + [['Starter', 2], ['Growth', 2], ['Professional', 2]].map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar"><i style="width:' + (r[1] / 3 * 100) + '%;background:var(--violet)"></i></div><span>' + r[1] + '</span></div>'; }).join('') + '</div><h2 style="margin-top:18px">Resource usage</h2><div class="hbars"><div class="row"><span>Storage</span><div class="bar"><i style="width:38%"></i></div><span>38%</span></div><div class="row"><span>Video min.</span><div class="bar"><i style="width:22%"></i></div><span>22%</span></div></div></div></div>';
+  return h + V.companiesTable();
+};
+V.companiesTable = function () {
+  var st = { active: 'tag-green', trialing: 'tag-blue', past_due: 'tag-red' };
+  return '<div class="panel"><h2>Registered companies</h2><div class="tw"><table><tr><th>Company</th><th>Industry</th><th>Plan</th><th>Employees</th><th>Status</th><th>MRR</th></tr>' + COMPANIES.map(function (c, i) {
+    return '<tr><td><div class="who">' + av(c.n, i) + '<b>' + esc(c.n) + '</b></div></td><td>' + c.ind + '</td><td>' + c.plan + '</td><td>' + c.emp + '</td><td><span class="tag ' + st[c.st] + '">' + c.st.replace('_', ' ') + '</span></td><td class="mono">$' + c.mrr + '</td></tr>';
+  }).join('') + '</table></div></div>';
+};
+V.companies = function () { return header('Companies', 'Every tenant is an isolated organization (organization_id).', '<button class="btn btn-primary btn-sm" data-toast="Companies sign up on their own — this is only for manual onboarding">' + ic('plus') + 'Create company</button>') + V.companiesTable(); };
+V.plans = function () {
+  var h = header('Plans & billing', 'Prices, limits and features live in the database — change them without code.', '<button class="btn btn-primary btn-sm" data-toast="Plan saved (prototype)">Save changes</button>');
+  h += '<div class="cols even" style="grid-template-columns:repeat(3,1fr)">' + [['Starter', 10, 99, 'Basic', 'Basic'], ['Growth', 30, 249, 'Full', 'Intermediate'], ['Professional', 75, 499, 'Full', 'Advanced']].map(function (p) {
+    return '<div class="panel"><h2>' + p[0] + '</h2><label class="fld">Max employees<input type="number" value="' + p[1] + '"></label><label class="fld">Monthly price (USD)<input type="number" value="' + p[2] + '"></label><label class="fld">Annual price (USD)<input type="number" value="' + p[2] * 10 + '"></label><div class="switchline">Career Blueprint<span class="tag tag-blue">' + p[3] + '</span></div><div class="switchline">Analytics<span class="tag tag-blue">' + p[4] + '</span></div><div class="switchline">Certifications<span class="tag tag-green">Yes</span></div><div class="switchline">Extra employee<span class="mono">$4/mo</span></div></div>';
+  }).join('') + '</div><div class="panel"><h2>Billing rules</h2><ul class="list"><li>14-day free trial on every plan</li><li>Upgrade is immediate (prorated); downgrade applies at the end of the period</li><li>Failed payment: 3 retries over 7 days → read-only mode. Data is never deleted.</li></ul></div>';
+  return h;
+};
+V.support = function () { return header('Support & incidents') + '<div class="panel"><ul class="list"><li><span class="tag tag-red">High</span><div><b>NovaTech Services — payment failed</b><small>Card declined · retry 2 of 3 scheduled</small></div></li><li><span class="tag tag-amber">Medium</span><div><b>Summit Builders — video upload limit</b><small>Asked about increasing storage</small></div></li><li><span class="tag">Low</span><div><b>Bright Smile Dental — onboarding question</b><small>How to create positions</small></div></li></ul></div>'; };
+V.audit = function () { return header('Access & audit', 'Exceptional support access: requested, authorized by the company, time-limited and logged.', '<button class="btn btn-primary btn-sm" data-toast="Request sent to the company owner for approval">Request support access</button>') + '<div class="panel"><div class="tw"><table><tr><th>When</th><th>Who</th><th>Action</th><th>Company</th><th>Status</th></tr><tr><td class="mono">2026-12-03 14:10</td><td>support@moya</td><td>Support access requested (60 min)</td><td>Summit Builders</td><td><span class="tag tag-green">Approved by owner</span></td></tr><tr><td class="mono">2026-12-03 15:12</td><td>system</td><td>Support access expired</td><td>Summit Builders</td><td><span class="tag">Closed</span></td></tr><tr><td class="mono">2026-12-01 09:02</td><td>support@moya</td><td>Support access requested</td><td>Coastline Realty</td><td><span class="tag tag-red">Denied</span></td></tr></table></div></div>'; };
+
+/* ---- B · Business Admin ---- */
+V.dashboard = function () {
+  var h = header('Company dashboard', ORG.name + ' · ' + ORG.industry, '<button class="btn btn-ghost btn-sm" data-go="employees">' + ic('plus') + 'Invite employees</button><button class="btn btn-primary btn-sm" data-go="builder">' + ic('book') + 'New course</button>');
+  h += '<div class="kpis"><div class="kpi"><small>Total Employees</small><b>35</b></div><div class="kpi"><small>Active Employees</small><b>32</b></div><div class="kpi"><small>Courses Available</small><b>18</b></div><div class="kpi"><small>Training Completion</small><b>82%</b><em>+6% vs. last month</em></div><div class="kpi"><small>Certifications Active</small><b>25</b></div><div class="kpi"><small>Overdue Assignments</small><b>4</b><em class="bad">needs attention</em></div></div>';
+  h += '<div class="cols"><div class="panel"><h2>Training progress by employee<span class="tag">7 of 35</span></h2><div class="tw"><table><tr><th>Employee</th><th>Department</th><th>Progress</th><th>Overdue</th></tr>' + EMPLOYEES.slice(0, 6).map(function (e, i) { return '<tr><td><div class="who">' + av(e.n, i) + '<div><b>' + esc(e.n) + '</b><small>' + esc(e.pos) + '</small></div></div></td><td>' + e.d + '</td><td>' + mini(e.p) + '</td><td>' + (e.od ? '<span class="tag tag-red">' + e.od + '</span>' : '<span class="tag tag-green">0</span>') + '</td></tr>'; }).join('') + '</table></div></div>';
+  h += '<div class="panel"><h2>Completion by department</h2><div class="hbars">' + DEPTS.map(function (d) { return '<div class="row"><span>' + d.name + '</span><div class="bar"><i style="width:' + d.rate + '%"></i></div><span>' + d.rate + '%</span></div>'; }).join('') + '</div><h2 style="margin-top:18px">Needs attention</h2><ul class="list"><li>' + ic('cert') + '<div><b>3 food-safety certifications expire in 14 days</b><small>Renewal reminders scheduled</small></div></li><li>' + ic('career') + '<div><b>Sofía Ramírez is eligible for review</b><small>All Career Blueprint requirements completed</small></div></li><li>' + ic('assign') + '<div><b>4 overdue assignments</b><small>Reminders sent to employee and manager</small></div></li></ul></div></div>';
+  return h;
+};
+V.employees = function () {
+  return header('Employees', '35 of 30 included on Growth + 5 extra seats', '<button class="btn btn-primary btn-sm" data-toast="Invitation emails sent · onboarding program assigned automatically">' + ic('plus') + 'Send invitations</button>') +
+  '<div class="panel" style="margin-bottom:16px"><h2>Invite by email</h2><div class="add-row" style="padding:0"><input placeholder="name@company.com, another@company.com" aria-label="Emails"><select aria-label="Department"><option>Kitchen</option><option>Front of House</option><option>Sales</option><option>Management</option></select><select aria-label="Position"><option>Line Cook</option><option>Server</option><option>Junior Sales Representative</option></select><button class="btn btn-dark btn-sm" data-toast="Invitation sent — single-use link, expires in 7 days">Invite</button></div></div>' +
+  '<div class="panel"><div class="tw"><table><tr><th>Employee</th><th>Department</th><th>Position</th><th>Status</th><th>Progress</th><th>Certs</th></tr>' + EMPLOYEES.map(function (e, i) { return '<tr><td><div class="who">' + av(e.n, i) + '<b>' + esc(e.n) + '</b></div></td><td>' + e.d + '</td><td>' + e.pos + '</td><td><span class="tag ' + (e.st === 'active' ? 'tag-green' : 'tag-amber') + '">' + e.st + '</span></td><td>' + mini(e.p) + '</td><td>' + e.cert + '</td></tr>'; }).join('') + '</table></div></div>';
+};
+V.departments = function () {
+  var pos = { Kitchen: ['Prep Cook', 'Line Cook', 'Sous Chef'], 'Front of House': ['Host', 'Server', 'Head Server'], Sales: ['Junior Sales Representative', 'Sales Representative', 'Senior Sales Representative', 'Sales Team Leader'], Management: ['Shift Manager', 'General Manager'] };
+  return header('Departments & positions', 'Changing an employee’s department or position keeps their full training history.', '<button class="btn btn-primary btn-sm" data-toast="Department created (prototype)">' + ic('plus') + 'New department</button>') + '<div class="cols even">' + DEPTS.map(function (d) { return '<div class="panel"><h2>' + ic('dept') + d.name + '<span class="tag">' + pos[d.name].length + ' positions</span></h2><ul class="list">' + pos[d.name].map(function (p, i) { return '<li><span class="tag tag-blue">L' + (i + 1) + '</span><div><b>' + p + '</b><small>Onboarding program: ' + (i === 0 ? 'Required on hire' : 'Assigned on promotion') + '</small></div></li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+};
+V.builder = function () {
+  var h = header('Course Builder', 'Course → modules → lessons → assets and assessments', '<button class="btn btn-ghost btn-sm" data-toast="Preview opened (prototype)">Preview</button><button class="btn btn-primary btn-sm" data-toast="Course published — visible to assigned employees">Publish</button>');
+  h += '<div class="builder"><div>';
+  COURSE.modules.forEach(function (m, mi) {
+    h += '<div class="mod-card"><header><span class="handle" aria-hidden="true">⋮⋮</span><b>' + esc(m.t) + '</b><span class="tag" style="margin-left:auto">' + m.l.length + ' items</span></header>';
+    m.l.forEach(function (l, li) { h += '<div class="lesson-row">' + kindTag(l.k) + '<span>' + esc(l.t) + '</span><label class="req"><input type="checkbox" data-req="' + mi + '-' + li + '"' + (l.req ? ' checked' : '') + '>Required</label></div>'; });
+    h += '<div class="add-row"><input placeholder="New lesson title" data-new="' + mi + '" aria-label="New lesson title"><select data-newk="' + mi + '" aria-label="Type"><option value="video">Video</option><option value="pdf">PDF</option><option value="text">Text</option><option value="quiz">Assessment</option></select><button class="btn btn-ghost btn-sm" data-add="' + mi + '">' + ic('plus') + 'Add</button></div></div>';
+  });
+  h += '<button class="btn btn-ghost" data-addmod="1">' + ic('plus') + 'Add module</button></div>';
+  h += '<div><div class="panel" style="margin-bottom:14px"><h2>Course settings</h2><label class="fld">Title<input value="' + esc(COURSE.title) + '"></label><label class="fld">Category<select><option>Customer Service</option><option>Safety</option><option>Operations</option></select></label><label class="fld">Passing score (%)<input type="number" value="' + COURSE.passing + '"></label><label class="fld">Max attempts<input type="number" value="3"></label><label class="fld">Certificate validity<select><option>12 months</option><option>24 months</option><option>No expiration</option></select></label></div>';
+  h += '<div class="panel"><h2>Training program by position</h2><div class="switchline">Server<span class="tag tag-green">Required</span></div><div class="switchline">Host<span class="tag tag-green">Required</span></div><div class="switchline">Sales Representative<span class="tag tag-blue">Recommended</span></div><p style="font-size:13px;color:var(--text3);margin-top:10px">New employees in these positions are enrolled automatically.</p></div></div></div>';
+  return h;
+};
+V.assign = function () { return header('Training assignments', 'Assign by person, department or position, with a due date.', '<button class="btn btn-primary btn-sm" data-toast="Assigned to 12 employees · appears in their dashboard">Assign course</button>') + '<div class="panel"><div class="tw"><table><tr><th>Course</th><th>Assigned to</th><th>Due</th><th>Completed</th><th>Overdue</th></tr><tr><td><b>Food Safety Basics</b></td><td>Kitchen (9)</td><td>Dec 20</td><td>' + mini(78) + '</td><td><span class="tag tag-red">1</span></td></tr><tr><td><b>Customer Service Excellence</b></td><td>Front of House (11)</td><td>Dec 31</td><td>' + mini(64) + '</td><td><span class="tag tag-red">2</span></td></tr><tr><td><b>CRM Basics</b></td><td>Position: Junior Sales Rep. (4)</td><td>Jan 10</td><td>' + mini(50) + '</td><td><span class="tag tag-red">1</span></td></tr><tr><td><b>Company Values Onboarding</b></td><td>All new hires</td><td>7 days after hire</td><td>' + mini(96) + '</td><td><span class="tag tag-green">0</span></td></tr></table></div></div><div class="panel" style="margin-top:16px"><h2>Reminder settings</h2><div class="switchline">First reminder<span class="mono">7 days before due</span></div><div class="switchline">On due date<span class="tag tag-green">On</span></div><div class="switchline">After overdue<span class="mono">every 3 days · max 3</span></div><div class="switchline">Copy the manager<span class="tag tag-green">On</span></div></div>'; };
+V.certs = function () { return header('Certifications', 'Issued automatically when all requirements are met. Unique ID, issue and expiration dates.') + '<div class="kpis k4"><div class="kpi"><small>Active</small><b>25</b></div><div class="kpi"><small>Expiring in 30 days</small><b>3</b><em class="bad">renewal reminders on</em></div><div class="kpi"><small>Expired</small><b>2</b></div><div class="kpi"><small>Issued this month</small><b>9</b></div></div><div class="panel"><div class="tw"><table><tr><th>Certificate</th><th>Employee</th><th>Issued</th><th>Expires</th><th>Status</th></tr><tr><td class="mono">MOYA-HG-7K2Q9A</td><td>James Carter · Food Safety</td><td>2025-12-18</td><td>2026-12-18</td><td><span class="tag tag-amber">Expiring</span></td></tr><tr><td class="mono">MOYA-HG-P3M8XD</td><td>Sofía Ramírez · Leadership</td><td>2026-09-02</td><td>2027-09-02</td><td><span class="tag tag-green">Active</span></td></tr><tr><td class="mono">MOYA-HG-Q9W1LE</td><td>Ana Morales · Lead Management</td><td>2026-10-14</td><td>—</td><td><span class="tag tag-green">Active</span></td></tr><tr><td class="mono">MOYA-HG-B6T4NC</td><td>Lucía Pérez · Allergens</td><td>2025-11-01</td><td>2026-11-01</td><td><span class="tag tag-red">Expired</span></td></tr></table></div></div>'; };
+V.career = function () {
+  var h = header('Career Blueprint', 'Career Development — Sales Department. Requirements per level: courses, certifications and skills.', '<button class="btn btn-primary btn-sm" data-toast="Level saved (prototype)">' + ic('plus') + 'Add level</button>');
+  h += careerPath(1) + '<div class="panel" style="margin-top:16px"><h2>Employees on this path</h2><div class="tw"><table><tr><th>Employee</th><th>Current level</th><th>Toward next level</th><th></th></tr><tr><td><div class="who">' + av('Ana Morales', 0) + '<b>Ana Morales</b></div></td><td>Sales Representative</td><td>' + mini(75) + '</td><td><span class="tag tag-blue">In progress</span></td></tr><tr><td><div class="who">' + av('Michael Chen', 3) + '<b>Michael Chen</b></div></td><td>Junior Sales Representative</td><td>' + mini(40) + '</td><td><span class="tag tag-blue">In progress</span></td></tr></table></div><p style="font-size:13px;color:var(--text3);margin-top:10px">The percentage shows completed requirements, not the probability of promotion. Promotion decisions stay with the company.</p></div>';
+  return h;
+};
+function careerPath(current) {
+  return '<div class="path">' + CAREER.map(function (lv, i) {
+    var cls = i < current ? 'done' : i === current ? 'current' : '';
+    var badge = i < current ? '<span class="tag tag-green badge">Completed</span>' : i === current ? '<span class="tag tag-blue badge">Current level</span>' : i === current + 1 ? '<span class="tag tag-amber badge">Next · 75%</span>' : '';
+    return '<div class="lvl ' + cls + '">' + badge + '<span class="rank">LEVEL ' + (i + 1) + '</span><h3>' + lv.t + '</h3><ul>' + lv.req.map(function (r) { var ok = i < current || (i === current + 1 ? r[1] : (i === current ? 1 : 0)); return '<li class="' + (ok ? 'ok' : '') + '"><span class="ck">' + (ok ? '✓' : '') + '</span>' + r[0] + '</li>'; }).join('') + '</ul></div>';
+  }).join('') + '</div>';
+}
+V.reports = function () { return header('Reports', 'Export any report to CSV — the company owns its data.', '<button class="btn btn-ghost btn-sm" data-toast="CSV export started">Export CSV</button>') + '<div class="kpis k4"><div class="kpi"><small>Completion rate</small><b>82%</b></div><div class="kpi"><small>Avg. assessment score</small><b>87</b></div><div class="kpi"><small>Employees in progress</small><b>21</b></div><div class="kpi"><small>Career eligible for review</small><b>2</b></div></div><div class="cols even"><div class="panel"><h2>Department comparison</h2><div class="hbars">' + DEPTS.map(function (d) { return '<div class="row"><span>' + d.name + '</span><div class="bar"><i style="width:' + d.rate + '%"></i></div><span>' + d.rate + '%</span></div>'; }).join('') + '</div></div><div class="panel"><h2>Content consumed vs. knowledge evaluated</h2><div class="hbars"><div class="row"><span>Lessons viewed</span><div class="bar"><i style="width:91%;background:var(--sky)"></i></div><span>91%</span></div><div class="row"><span>Assessments passed</span><div class="bar green"><i style="width:78%"></i></div><span>78%</span></div></div><p style="font-size:13px;color:var(--text3);margin-top:8px">Watching a video is not proof of knowledge — both are tracked separately.</p></div></div>'; };
+V.settings = function () { return header('Company settings') + '<div class="cols even"><div class="panel"><h2>Company</h2><label class="fld">Company name<input value="' + ORG.name + '"></label><label class="fld">Industry<select><option>Restaurants</option><option>Construction</option><option>Healthcare</option></select></label><label class="fld">Language<select><option>English</option><option>Español</option></select></label></div><div class="panel"><h2>Subscription</h2><div class="switchline">Plan<b>Growth · $249/mo</b></div><div class="switchline">Seats<span>30 + 5 extra</span></div><div class="switchline">Next invoice<span class="mono">2027-01-01</span></div><div class="switchline">Data export<button class="btn btn-ghost btn-sm" data-toast="Full export requested — you will get an email">Export all data</button></div><div class="switchline">Support access<span class="tag">Only with your approval</span></div></div></div>'; };
+
+/* ---- C · Employee ---- */
+V.mydash = function () {
+  var p = courseProgress(), cur = currentLesson();
+  var h = '<div class="ph" style="margin:0"><button type="button" class="btn btn-ghost btn-sm menu-btn" id="menu-btn" aria-label="Menu">' + ic('menu') + '</button></div>';
+  h += '<div class="welcome"><div><h1>Welcome back, Ana</h1><p>Sales Representative · Harbor Grill Group</p></div><div class="cont"><small>Continue learning</small><b>' + esc(COURSE.title) + ' — ' + esc(cur.l.t) + '</b><div class="bar"><i style="width:' + p + '%"></i></div><button class="btn btn-sm" style="background:#fff;color:var(--navy);margin-top:12px" data-go="player">' + ic('play') + 'Resume</button></div></div>';
+  h += '<div class="kpis k4"><div class="kpi"><small>Assigned courses</small><b>4</b></div><div class="kpi"><small>Training progress</small><b>' + Math.round((p + 100 + 60 + 0) / 4) + '%</b></div><div class="kpi"><small>My certifications</small><b>' + (3 + (S.cert ? 1 : 0)) + '</b></div><div class="kpi"><small>Next level</small><b>75%</b></div></div>';
+  h += '<h2 style="font-size:18px;margin:6px 0 12px">My assigned courses</h2><div class="courses">' +
+    ccard('#2f63f0', 'Customer Service', COURSE.title, 'Due Dec 31 · 3 modules', p, 'player') +
+    ccard('#a85107', 'Safety', 'Food Safety Basics', 'Completed · certificate active', 100, 'mycerts') +
+    ccard('#5b32c9', 'Sales', 'Pipeline Management', 'Due Jan 15 · required for next level', 60, null) + '</div>';
+  h += '<div class="cols even" style="margin-top:16px"><div class="panel"><h2>Upcoming deadlines</h2><ul class="list"><li><span class="tag tag-amber">Dec 31</span><div><b>Customer Service Excellence</b><small>' + p + '% complete</small></div></li><li><span class="tag">Jan 15</span><div><b>Pipeline Management</b><small>Required for Senior Sales Representative</small></div></li></ul></div><div class="panel"><h2>Achievements</h2><ul class="list"><li>' + ic('trophy') + '<div><b>First course completed</b><small>Food Safety Basics</small></div></li><li>' + ic('trophy') + '<div><b>Perfect score</b><small>Negotiation — final assessment 100%</small></div></li>' + (S.cert ? '<li>' + ic('cert') + '<div><b>New certificate</b><small>' + esc(COURSE.title) + '</small></div></li>' : '') + '</ul></div></div>';
+  return h;
+};
+function ccard(col, cat, t, sub, p, go) {
+  return '<div class="ccard"><div class="cover" style="background:linear-gradient(135deg,' + col + ',#0b1d55)">' + cat + '</div><div class="body"><h3>' + esc(t) + '</h3><p>' + sub + '</p>' + mini(p) + '<button class="btn ' + (p >= 100 ? 'btn-ghost' : 'btn-primary') + ' btn-sm"' + (go ? ' data-go="' + go + '"' : ' data-toast="Opens like the course player"') + '>' + (p >= 100 ? 'Review' : p ? 'Continue' : 'Start') + '</button></div></div>';
+}
+function currentLesson() { var f = lessonsFlat(); return f.filter(function (x) { return x.mi === S.lesson[0] && x.li === S.lesson[1]; })[0] || f[0]; }
+V.player = function () {
+  var cur = currentLesson(), l = cur.l, st = stateOf(cur.mi, cur.li), p = courseProgress();
+  var h = header(esc(COURSE.title), 'Your progress is saved automatically — leave anytime and continue where you left off.', '<span class="tag tag-blue">' + p + '% complete</span>');
+  h += '<div class="player"><nav class="outline" aria-label="Course outline">';
+  COURSE.modules.forEach(function (m, mi) {
+    h += '<div class="m">' + esc(m.t) + '</div>';
+    m.l.forEach(function (x, li) { var s = stateOf(mi, li); h += '<button type="button" data-lesson="' + mi + '-' + li + '"' + (mi === cur.mi && li === cur.li ? ' aria-current="true"' : '') + '><span class="st ' + (s || '') + '">' + (s ? '✓' : '') + '</span>' + esc(x.t) + (x.req ? '' : ' <small style="color:var(--text3)">(optional)</small>') + '</button>'; });
+  });
+  h += '</nav><div class="stage"><div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">' + kindTag(l.k) + (st === 'passed' ? '<span class="tag tag-green">Passed</span>' : st === 'viewed' ? '<span class="tag tag-blue">Viewed</span>' : '') + '</div><h2 style="font-size:22px;margin-bottom:14px">' + esc(l.t) + '</h2>';
+  if (l.k === 'video') h += '<div class="video"><button class="play" data-watch="1" aria-label="Play video" style="color:#fff">' + ic('play') + '</button><span class="prog" id="vprog" style="width:' + (st ? 100 : 0) + '%"></span></div><p style="font-size:13.5px;color:var(--text3);margin-top:10px">Video lessons are marked <b>viewed</b> when watched to the end. Knowledge is proven in the assessment.</p>';
+  else if (l.k === 'quiz') h += quizView(st);
+  else h += '<div class="doc-view"><p><b>' + esc(l.t) + '</b></p><p style="margin-top:8px">Our standard: every guest interaction ends with the guest feeling heard. Acknowledge, apologize, act, and record. Complaints are logged in the CRM during the same shift so the manager can follow up within 24 hours.</p><p style="margin-top:8px">This document is part of the company’s operating standards and is maintained by the training administrator.</p></div>' + (st ? '' : '<button class="btn btn-primary" style="margin-top:14px" data-markread="1">Mark as read</button>');
+  h += '<div style="display:flex;gap:8px;margin-top:20px;justify-content:space-between"><button class="btn btn-ghost btn-sm" data-step="-1">← Previous</button><button class="btn btn-ghost btn-sm" data-step="1">Next →</button></div></div></div>';
+  return h;
+};
+function quizView(st) {
+  var att = S.quiz && S.quiz.key === S.lesson.join('-') ? S.quiz : null;
+  var h = '<p style="color:var(--text2);margin-bottom:12px">Passing score: <b>' + COURSE.passing + '%</b> · Attempts allowed: 3' + (att ? ' · Attempts used: ' + att.n : '') + '</p><form id="quiz">';
+  QUIZ.forEach(function (q, qi) {
+    var cls = att && att.last ? (att.last[qi] === q.a ? ' right' : ' wrong') : '';
+    h += '<div class="q' + cls + '"><p>' + (qi + 1) + '. ' + esc(q.q) + '</p>' + q.o.map(function (o, oi) { return '<label><input type="radio" name="q' + qi + '" value="' + oi + '"' + (att && att.last && att.last[qi] === oi ? ' checked' : '') + '>' + esc(o) + '</label>'; }).join('') + '</div>';
+  });
+  h += '<button class="btn btn-primary" type="submit"' + (st === 'passed' ? ' disabled' : '') + '>Submit answers</button></form>';
+  if (att && att.score != null) h += '<div class="result ' + (att.score >= COURSE.passing ? 'pass' : 'fail') + '">Score: ' + att.score + '% — ' + (att.score >= COURSE.passing ? 'Passed. Result recorded.' : 'Not passed. Review the lessons and try again (' + (3 - att.n) + ' attempts left).') + '</div>';
+  if (att && att.score != null && att.score < COURSE.passing) h += '<div class="lock">' + ic('shield') + 'No passing certificate is issued until the minimum score is reached.</div>';
+  return h;
+}
+V.mycerts = function () {
+  var h = header('My certifications');
+  if (S.cert) h += '<div class="cert" style="margin-bottom:16px"><span class="tag tag-gold">Certificate of completion</span><h2>' + esc(COURSE.title) + '</h2><p>Awarded to <b>Ana Morales</b> · Harbor Grill Group</p><p class="num" style="margin-top:10px">' + S.cert.num + ' · Issued ' + S.cert.date + ' · Valid 12 months</p></div>';
+  else h += '<div class="panel" style="margin-bottom:16px"><h2>' + esc(COURSE.title) + '<span class="tag tag-amber">' + courseProgress() + '% of requirements</span></h2><p style="color:var(--text2)">Your certificate is issued automatically when every required lesson is completed and every assessment is passed.</p><button class="btn btn-primary btn-sm" style="margin-top:12px" data-go="player">Continue course</button></div>';
+  h += '<div class="panel"><div class="tw"><table><tr><th>Certificate</th><th>Issued</th><th>Expires</th><th>Status</th></tr><tr><td>Food Safety Basics</td><td>2026-03-02</td><td>2027-03-02</td><td><span class="tag tag-green">Active</span></td></tr><tr><td>Lead Management</td><td>2026-10-14</td><td>—</td><td><span class="tag tag-green">Active</span></td></tr><tr><td>Negotiation</td><td>2026-07-20</td><td>2027-07-20</td><td><span class="tag tag-green">Active</span></td></tr></table></div></div>';
+  return h;
+};
+V.mycareer = function () { return header('My career path', 'What you need to reach the next level — Sales Department') + '<div class="panel" style="margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div style="font-size:44px;font-weight:800;color:var(--navy)">75%</div><div style="flex:1;min-width:220px"><b>Toward Senior Sales Representative</b><div class="bar green" style="margin:8px 0"><i style="width:75%"></i></div><p style="font-size:13.5px;color:var(--text3)">3 of 4 requirements complete. Remaining: Pipeline Management. This shows completed requirements, not a promotion guarantee.</p></div><button class="btn btn-primary btn-sm" data-toast="Opens Pipeline Management">Go to Pipeline Management</button></div>' + careerPath(1); };
+
+/* =========================================================
+   Render + events
+   ========================================================= */
+var DEFAULT = { super: 'overview', admin: 'dashboard', employee: 'mydash' };
+function render() {
+  document.querySelectorAll('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.portal === S.portal)); });
+  if (!NAV[S.portal].items.some(function (i) { return i[0] === S.view; })) S.view = DEFAULT[S.portal];
+  renderSide();
+  document.getElementById('main').innerHTML = V[S.view]();
+  document.getElementById('side').classList.remove('open');
+  save();
+}
+function go(v) { S.view = v; render(); window.scrollTo(0, 0); }
+
+document.querySelector('.switch').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-portal]'); if (!b) return;
+  S.portal = b.dataset.portal; S.view = DEFAULT[S.portal]; render();
+});
+document.getElementById('side').addEventListener('click', function (e) { var b = e.target.closest('[data-view]'); if (b) go(b.dataset.view); });
+document.getElementById('main').addEventListener('click', function (e) {
+  var t = e.target.closest('button, [data-go], [data-toast]'); if (!t) return;
+  if (t.id === 'menu-btn') { document.getElementById('side').classList.toggle('open'); return; }
+  if (t.dataset.go) { if (t.dataset.go === 'player' && S.portal !== 'employee') S.portal = 'employee'; return go(t.dataset.go); }
+  if (t.dataset.toast) return toast(t.dataset.toast);
+  if (t.dataset.lesson) { S.lesson = t.dataset.lesson.split('-').map(Number); return render(); }
+  if (t.dataset.step) {
+    var f = lessonsFlat(), i = f.indexOf(currentLesson()) + Number(t.dataset.step);
+    if (i >= 0 && i < f.length) { S.lesson = [f[i].mi, f[i].li]; render(); }
+    return;
+  }
+  if (t.dataset.watch) {
+    var bar = document.getElementById('vprog'), w = 0; t.disabled = true;
+    var tm = setInterval(function () { w += 10; bar.style.width = w + '%'; if (w >= 100) { clearInterval(tm); S.prog[S.lesson.join('-')] = S.prog[S.lesson.join('-')] || 'viewed'; save(); toast('Lesson viewed — progress saved'); maybeCertify(); render(); } }, 120);
+    return;
+  }
+  if (t.dataset.markread) { S.prog[S.lesson.join('-')] = 'viewed'; toast('Lesson completed — progress saved'); maybeCertify(); return render(); }
+  if (t.dataset.add != null) {
+    var mi = Number(t.dataset.add), inp = document.querySelector('[data-new="' + mi + '"]'), k = document.querySelector('[data-newk="' + mi + '"]').value;
+    if (!inp.value.trim()) { inp.focus(); return; }
+    COURSE.modules[mi].l.push({ t: inp.value.trim(), k: k, req: true }); toast('Lesson added'); return render();
+  }
+  if (t.dataset.addmod) { COURSE.modules.push({ t: 'Module ' + (COURSE.modules.length + 1) + ' — New module', l: [] }); toast('Module added'); return render(); }
+});
+document.getElementById('main').addEventListener('change', function (e) {
+  if (e.target.dataset.req) { var p = e.target.dataset.req.split('-').map(Number); COURSE.modules[p[0]].l[p[1]].req = e.target.checked; toast(e.target.checked ? 'Marked as required' : 'Marked as optional'); }
+});
+document.getElementById('main').addEventListener('submit', function (e) {
+  if (e.target.id !== 'quiz') return; e.preventDefault();
+  var key = S.lesson.join('-'), ans = QUIZ.map(function (q, i) { var c = e.target.querySelector('input[name="q' + i + '"]:checked'); return c ? Number(c.value) : -1; });
+  if (ans.indexOf(-1) !== -1) return toast('Answer every question before submitting');
+  var att = S.quiz && S.quiz.key === key ? S.quiz : { key: key, n: 0 };
+  if (att.n >= 3) return toast('No attempts left — your administrator can grant another attempt');
+  var right = ans.filter(function (a, i) { return a === QUIZ[i].a; }).length;
+  att.n++; att.last = ans; att.score = Math.round(right / QUIZ.length * 100); S.quiz = att;
+  if (att.score >= COURSE.passing) { S.prog[key] = 'passed'; toast('Passed — result recorded'); } else toast('Not passed — score ' + att.score + '%');
+  maybeCertify(); render();
+});
+
+// Reset demo: ?reset
+if (/[?&]reset/.test(location.search)) { localStorage.removeItem(KEY); location.replace(location.pathname); }
+var qp = new URLSearchParams(location.search).get('portal'); if (NAV[qp]) { S.portal = qp; S.view = DEFAULT[qp]; }
+render();
+</script>
+</body>
+</html>
