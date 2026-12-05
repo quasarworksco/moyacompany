@@ -1,0 +1,70 @@
+/* =========================================================
+   M.O.Y.A. Academy — sistema de diseño base
+   Producto independiente de Moya & Co., LLC
+   ========================================================= */
+@font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --navy: #0b1d55;      /* azul noche Moya — superficies oscuras y titulares */
+  --navy-2: #13287a;
+  --blue: #2f63f0;      /* azul Moya — acciones principales */
+  --blue-h: #2251d4;
+  --blue-soft: #eaf0ff;
+  --sky: #9db7ff;
+  --text: #0e1838;
+  --text2: #3c4865;     /* 9:1 sobre blanco */
+  --text3: #5c6782;     /* 5.6:1 sobre blanco */
+  --bg: #ffffff;
+  --bg2: #f5f7fc;
+  --bg3: #eaeef8;
+  --border: #e1e6f1;
+  --border2: #cdd5e6;
+  --green: #137a3a; --green-bg: #e7f5ec;
+  --amber: #a85107; --amber-bg: #fdf1e3;
+  --red: #b42318;   --red-bg: #fdecea;
+  --violet: #5b32c9; --violet-bg: #f0ebfd;
+  --gold: #a87e22;  --gold-bg: #f8f1de;
+  --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 14px; --r-sm: 10px; --r-lg: 22px;
+  --shadow: 0 1px 2px rgba(11,29,85,.06), 0 8px 24px -12px rgba(11,29,85,.18);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.55; font-size: 16px; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--blue); }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(--navy); }
+p { margin: 0; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.mono { font-family: var(--mono); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-h); }
+.btn-ghost { background: #fff; color: var(--navy); border-color: var(--border2); }
+.btn-ghost:hover { border-color: var(--navy); }
+.btn-dark { background: var(--navy); color: #fff; }
+.btn-sm { padding: 7px 13px; font-size: 14px; }
+
+/* Etiquetas */
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg3); color: var(--text2); white-space: nowrap; }
+.tag-blue { background: var(--blue-soft); color: var(--blue-h); }
+.tag-green { background: var(--green-bg); color: var(--green); }
+.tag-amber { background: var(--amber-bg); color: var(--amber); }
+.tag-red { background: var(--red-bg); color: var(--red); }
+.tag-violet { background: var(--violet-bg); color: var(--violet); }
+.tag-gold { background: var(--gold-bg); color: var(--gold); }
+
+/* Barras de progreso */
+.bar { height: 8px; border-radius: 99px; background: var(--bg3); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.bar.green > i { background: var(--green); }
+
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
